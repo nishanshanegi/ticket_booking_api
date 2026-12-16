@@ -53,7 +53,7 @@ jobs:
 
       - name: Run Tests (Including Concurrency)
         env:
-          DATABASE_URL: postgresql://postgres:secretpassword@localhost:5432/logpulse_test
+          DATABASE_URL: postgresql+asyncpg://postgres:secretpassword@localhost:5432/logpulse_test
           REDIS_URL: redis://localhost:6379/0
         run: |
           pytest -v
