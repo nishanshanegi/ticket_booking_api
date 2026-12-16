@@ -7,8 +7,9 @@ import pytest
 import asyncio
 from datetime import datetime
 from httpx import AsyncClient, ASGITransport
+from sqlalchemy.ext.asyncio import async_sessionmaker
 from app.main import app
-from app.core.database import engine, Base, SessionLocal
+from app.core.database import engine, Base
 from app.models.domain import Event, Seat, SeatStatus
 
 @pytest.fixture(autouse=True, scope="function")
@@ -17,8 +18,10 @@ async def setup_database():
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     
-    # Seed test data so the seat actually exists!
-    async with SessionLocal() as session:
+    # Create an async session maker specifically for seeding test data
+    TestSessionLocal = async_sessionmaker(bind=engine, expire_on_commit=False)
+
+    async with TestSessionLocal() as session:
         event_id = "123e4567-e89b-12d3-a456-426614174000"
         seat_id = "123e4567-e89b-12d3-a456-426614174001"
         
@@ -39,7 +42,7 @@ async def test_concurrent_seat_booking():
     """
     Fires multiple parallel requests to reserve the exact same preferred seat simultaneously.
     Proves that PostgreSQL row-level locking (NOWAIT / SKIP LOCKED) 
-    preventing double-bookings works correctly under load.
+    prevents double-bookings and handles race conditions correctly.
     """
     event_id = "123e4567-e89b-12d3-a456-426614174000"
     preferred_seat_id = "123e4567-e89b-12d3-a456-426614174001"
