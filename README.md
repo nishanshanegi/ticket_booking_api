@@ -1,3 +1,5 @@
+[![CI Pipeline](https://github.com/nishanshanegi/ticket_booking_api.git/actions/workflows/ci.yml/badge.svg)](https://github.com/nishanshanegi/ticket_booking_api.git/actions/workflows/ci.yml)
+
 # 🎟️ High-Concurrency Ticket Booking Engine
 
 A high-concurrency ticket booking backend built with **FastAPI, PostgreSQL, Redis, and Celery**, designed to prevent double bookings, handle traffic spikes, recover abandoned reservations, and ensure idempotent payments.

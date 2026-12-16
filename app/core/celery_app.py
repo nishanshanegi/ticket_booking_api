@@ -12,5 +12,5 @@ celery_app = Celery(
     "ticket_tasks",
     broker=settings.REDIS_URL,
     backend=settings.REDIS_URL,
-    include=['app.tasks.seat_tasks']  # <-- This fixes the KeyError!
+    include=['app.tasks.seat_tasks']  
 )
