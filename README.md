@@ -1,4 +1,4 @@
-[![CI Pipeline](https://github.com/nishanshanegi/ticket_booking_api.git/actions/workflows/ci.yml/badge.svg)](https://github.com/nishanshanegi/ticket_booking_api.git/actions/workflows/ci.yml)
+[![CI Pipeline](https://github.com/nishanshanegi/ticket_booking_api/actions/workflows/ci.yml/badge.svg)](https://github.com/nishanshanegi/ticket_booking_api/actions/workflows/ci.yml)
 
 # 🎟️ High-Concurrency Ticket Booking Engine
 
