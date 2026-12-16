@@ -1,3 +1,9 @@
+import sys
+import os
+
+# Add the root directory to Python's path so it can find 'app'
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 import pytest
 import asyncio
 from httpx import AsyncClient, ASGITransport
@@ -5,6 +11,7 @@ from app.main import app
 
 @pytest.mark.anyio
 async def test_concurrent_seat_booking():
+    # ... rest of your test code ...
     """
     Fires multiple parallel requests to reserve the exact same preferred seat simultaneously.
     Proves that PostgreSQL row-level locking (NOWAIT / SKIP LOCKED) 
