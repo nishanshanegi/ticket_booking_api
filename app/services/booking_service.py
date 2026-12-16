@@ -38,6 +38,7 @@ async def reserve_seat_with_preferences(
         
     except OperationalError:
         # We catch the lock error. Someone else is literally buying it right now.
+        await db.rollback()
         seat_to_reserve = None
 
     # --- STEP 2: Handle the failure based on User Preference ---
@@ -90,6 +91,7 @@ async def reserve_seat_with_preferences(
         args=[str(seat_to_reserve.id), str(event_id)], 
         countdown=60
     )
+    return seat_to_reserve
 
 
 
@@ -125,5 +127,3 @@ async def confirm_payment(db: AsyncSession, seat_id: uuid.UUID, user_id: uuid.UU
     await db.commit()
 
     return {"status": "Ticket Confirmed!"}
-    
-    return seat_to_reserve

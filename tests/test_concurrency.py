@@ -52,7 +52,7 @@ async def test_concurrent_seat_booking():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         
         async def attempt_reservation(user_num: int):
-            user_id = f"123e4567-e89b-12d3-a456-4266141740{user_num}"
+            user_id = f"123e4567-e89b-12d3-a456-4266141740{user_num:02d}"
             payload = {
                 "event_id": event_id,
                 "user_id": user_id,
